@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DropLine · Barrier Bay</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:white;font:500 14px/1.4 system-ui,sans-serif;background:#0a101c}
+#map{position:fixed;inset:0;cursor:crosshair;background:radial-gradient(#142b48,#090f19)}
+.leaflet-image-layer{mask-image:linear-gradient(to right,transparent,#000 5% 92%,transparent),linear-gradient(transparent,#000 6% 93%,transparent);mask-composite:intersect}
+.pin{display:grid;place-items:center;border:3px solid white;border-radius:50%;color:#08111c;font:bold 15px Arial;box-shadow:0 2px 9px #000a}
+#map .leaflet-recommendations-pane{pointer-events:none}
+#map .leaflet-bar a{color:white;background:#0b1223ed;border-color:#ffffff25}
+#map .leaflet-bar{border-radius:12px;overflow:hidden;border:1px solid #ffffff30}
+.leaflet-top{top:env(safe-area-inset-top)}
+#hello,nav{position:fixed;z-index:1000;left:50%;transform:translateX(-50%);border:1px solid #ffffff26;border-radius:18px;background:#0b1223ee;box-shadow:0 6px 22px #0004;backdrop-filter:blur(14px);display:flex;align-items:center;gap:10px;padding:6px 7px 6px 16px;width:max-content;max-width:calc(100% - 20px)}
+#hello{top:calc(14px + env(safe-area-inset-top));max-width:calc(100% - 106px)}
+#hello[hidden],button[hidden]{display:none}
+a{color:#c4ff48;font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+button{background:#ffffff12;border:none;border-radius:12px;padding:10px 12px;color:white;cursor:pointer;font:inherit;font-weight:650}
+button:hover{background:#ffffff28}
+#dismiss{font-size:20px;padding:3px 10px}
+nav{bottom:calc(16px + env(safe-area-inset-bottom))}
+#steps{display:flex;gap:17px;align-items:center;flex-wrap:wrap;justify-content:center}
+#steps span{white-space:nowrap;font-size:12px;color:#c4d1e4}
+#steps b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+#steps small{font-size:11px;color:#b5c2d5;width:100%;text-align:center}
+#steps:has(small){row-gap:4px}
+@media(max-width:720px){
+#hello{font-size:13px;padding-left:11px}
+nav{font-size:13px;gap:6px;padding:7px 9px;justify-content:center;flex-wrap:wrap}
+#steps{gap:9px}
+#steps b{font-size:13px}
+#steps span{font-size:11px}
+button{padding:8px 10px}
+}
+</style>
+<main id="map" aria-label="Barrier Bay drop map"></main>
+<div id="hello"><span>Hi! If you’re using this, I’d appreciate a follow! <a href="https://x.com/andrew1x_" target="_blank" rel="noopener noreferrer">@andrew1x_</a></span><button id="dismiss" aria-label="Dismiss greeting">×</button></div>
+<nav aria-label="Drop controls"><div id="steps" aria-live="polite"></div><button id="zoom" hidden>Zoom in</button><button id="reset" hidden>Reset</button></nav>
+<!-- Map via Fortnite-API, terrain and measurements via github.com/tjpatel04/landed.
+Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. -->
+<script src="leaflet.js"></script>
+<script src="terrain.js"></script>
+<script src="flight.js"></script>
+<script src="app.js"></script>
+</html>
