@@ -1,6 +1,6 @@
-# DropLine
+# freedropcalculator
 
-A terrain-aware Fortnite drop planner for Barrier Bay. [Open the map](https://andrewkernel.github.io/dropline/).
+A terrain-aware Fortnite drop planner for Barrier Bay. [Open the map](https://andrewkernel.github.io/freedropcalculator/).
 
 Tap the bus start, bus end, and landing spot. Drag the pins to adjust the route. The map displays estimated jump, glide, cut, and landing times from the bus start.
 
@@ -10,4 +10,4 @@ Serve the repository with `python3 -m http.server 4173` and open `http://localho
 
 Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.
 
-![DropLine showing a calculated route](preview.webp)
+![freedropcalculator showing a calculated route](preview.webp)
