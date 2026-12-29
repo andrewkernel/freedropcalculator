@@ -11,3 +11,5 @@ Serve the repository with `python3 -m http.server 4173` and open `http://localho
 Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.
 
 ![freedropcalculator showing a calculated route](preview.webp)
+
+[Windows handoff for tree and building heights](HANDOFF.md)
