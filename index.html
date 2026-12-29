@@ -15,6 +15,7 @@ body{margin:0;color:white;font:500 14px/1.4 system-ui,sans-serif;background:#0a1
 #map .leaflet-bar{border-radius:12px;overflow:hidden;border:1px solid #ffffff30}
 .leaflet-top{top:env(safe-area-inset-top)}
 #page-views{position:fixed;z-index:1000;top:calc(14px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));height:20px;width:auto;border:1px solid #ffffff26;border-radius:5px}
+#welcome{display:contents}
 #hello,nav{position:fixed;z-index:1000;left:50%;transform:translateX(-50%);border:1px solid #ffffff26;border-radius:18px;background:#0b1223ee;box-shadow:0 6px 22px #0004;backdrop-filter:blur(14px);display:flex;align-items:center;gap:10px;padding:6px 7px 6px 16px;width:max-content;max-width:calc(100% - 20px)}
 #hello{top:calc(14px + env(safe-area-inset-top));max-width:calc(100% - 106px)}
 #hello[hidden],button[hidden]{display:none}
@@ -30,8 +31,9 @@ nav{bottom:calc(16px + env(safe-area-inset-bottom))}
 #steps small{font-size:11px;color:#b5c2d5;width:100%;text-align:center}
 #steps:has(small){row-gap:4px}
 @media(max-width:720px){
-#hello{font-size:13px;padding-left:11px}
-#hello:not([hidden]) + #page-views{top:calc(82px + env(safe-area-inset-top))}
+#welcome{position:fixed;z-index:1000;top:calc(14px + env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#hello{position:static;transform:none;max-width:calc(100% - 20px);font-size:13px;padding-left:11px;pointer-events:auto}
+#page-views{position:static;align-self:flex-end;margin-right:calc(12px + env(safe-area-inset-right))}
 nav{font-size:13px;gap:6px;padding:7px 9px;justify-content:center;flex-wrap:wrap}
 #steps{gap:9px}
 #steps b{font-size:13px}
@@ -40,8 +42,10 @@ button{padding:8px 10px}
 }
 </style>
 <main id="map" aria-label="Barrier Bay drop map"></main>
-<div id="hello"><span>Hi! If you’re using this, I’d appreciate a follow! <a href="https://x.com/andrew1x_" target="_blank" rel="noopener noreferrer">@andrew1x_</a></span><button id="dismiss" aria-label="Dismiss greeting">×</button></div>
+<div id="welcome">
+<div id="hello"><span>Hi! If you’re using this, I’d appreciate a follow! <a href="https://x.com/andrew1x_" target="_blank" rel="noopener noreferrer">@andrew1x_</a>. You can also <a href="https://github.com/andrewkernel/freedropcalculator" target="_blank" rel="noopener noreferrer">star the repo on GitHub</a>.</span><button id="dismiss" aria-label="Dismiss greeting">×</button></div>
 <img id="page-views" src="https://hits.sh/freedropcalculator.vercel.app.svg?view=total&amp;style=flat-square&amp;label=Page%20views&amp;color=0b1223&amp;labelColor=0b1223" alt="Total page views" referrerpolicy="no-referrer" onerror="this.hidden=true">
+</div>
 <nav aria-label="Drop controls"><div id="steps" aria-live="polite"></div><button id="zoom" hidden>Zoom in</button><button id="reset" hidden>Reset</button></nav>
 <!-- Map via Fortnite-API, terrain and measurements via github.com/tjpatel04/landed.
 Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. -->
