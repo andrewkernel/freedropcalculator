@@ -1,0 +1,10 @@
+# Local game data and deployment files
+/obstacles.bin
+*.replay
+/chunks/
+/Assets/
+/out/
+.vercel/
+.env
+.env.*
+__pycache__/
