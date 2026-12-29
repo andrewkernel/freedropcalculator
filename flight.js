@@ -4,7 +4,9 @@ const mapWidth=2048/0.68129;
 // Effective map speeds calibrated against the eastbound NovaCalc line.
 // This adjusts the pixel-to-time relationship, not landscape elevations.
 const busSpeed=72.5;
-const forward=17.35;
+const diveForward=17.35;
+// Steady glide speed measured from replay positions and elapsed time.
+const forward=18;
 const busHeight=796.3;
 const gravity=28;
 const glideSink=5;
@@ -43,22 +45,23 @@ function finalGlide(height,speed){
 // spend the excess flight time gliding before the final dive.
 function approach(distance,height){
   const fullTime=height/43.8+43.8/(2*gravity);
-  const timeAtSpeed=distance/forward+forward/(2*gravity);
-  if(timeAtSpeed>=fullTime){
-    const early=(timeAtSpeed-fullTime)/(1-glideSink/43.8);
-    if(early>timeAtSpeed-43.8/gravity) return null;
-    return {time:timeAtSpeed,early,sink:43.8,speed:forward};
+  const diveReach=diveForward*(fullTime-diveForward/(2*gravity));
+  if(distance>=diveReach){
+    const early=(distance-diveReach)/(forward-diveForward*glideSink/43.8);
+    const diveTime=fullTime-early*glideSink/43.8;
+    if(diveTime<43.8/gravity) return null;
+    return {time:early+diveTime,early,sink:43.8,speed:diveForward};
   }
-  let low=0, high=forward;
+  let low=0, high=diveForward;
   for(let i=0;i<10;i++){
     const speed=(low+high)/2;
-    const fraction=(speed/forward)**2;
+    const fraction=(speed/diveForward)**2;
     const sink=Math.sqrt(3600-(3600-43.8**2)*fraction*(0.959+0.041*fraction));
     const time=height/sink+sink/(2*gravity);
     if(speed*(time-speed/(2*gravity))<distance) low=speed;
     else high=speed;
   }
-  const fraction=(high/forward)**2;
+  const fraction=(high/diveForward)**2;
   const sink=Math.sqrt(3600-(3600-43.8**2)*fraction*(0.959+0.041*fraction));
   return {time:height/sink+sink/(2*gravity),sink,early:0,speed:high};
 }
